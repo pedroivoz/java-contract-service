@@ -1,6 +1,7 @@
 import entities.Contrato;
+import services.ContratoService;
 import services.Paypal;
-import services.ServicoPagamento;
+import services.PagamentoService;
 
 import java.time.DateTimeException;
 import java.time.LocalDate;
@@ -66,8 +67,11 @@ public class Main {
                 sc.nextLine();
             }
         }
-        ServicoPagamento servicoPagamento = new Paypal();
-        Contrato contrato = new Contrato( numeroContrato, dataContrato, valorContrato, servicoPagamento.parcelar(numeroParcelas,valorContrato,dataContrato) );
+
+        Contrato contrato = new Contrato( numeroContrato, dataContrato, valorContrato );
+
+        ContratoService contratoService = new ContratoService(new Paypal());
+        contratoService.parcelar(numeroParcelas, contrato);
 
         System.out.println(contrato);
 

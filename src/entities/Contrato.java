@@ -1,6 +1,7 @@
 package entities;
 
 import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.List;
 
 public class Contrato {
@@ -12,11 +13,11 @@ public class Contrato {
    public Contrato(){
    }
 
-   public Contrato(Integer numero, LocalDate dataContrato, double valorContrato, List<Parcela> parcelas) {
+   public Contrato(Integer numero, LocalDate dataContrato, double valorContrato) {
        this.numero=numero;
        this.dataContrato=dataContrato;
        this.valorContrato=valorContrato;
-       this.parcelas=parcelas;
+       this.parcelas=new ArrayList<>();
    }
 
    public Integer getNumero(){
@@ -34,6 +35,10 @@ public class Contrato {
    public double getValorContrato(){
        return valorContrato;
    }
+
+    public List<Parcela> getParcelas() {
+        return parcelas;
+    }
 
     @Override
     public String toString() {
