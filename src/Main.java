@@ -6,9 +6,7 @@ import services.PagamentoService;
 import java.time.DateTimeException;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
-import java.util.InputMismatchException;
-import java.util.Locale;
-import java.util.Scanner;
+import java.util.*;
 
 public class Main {
 
@@ -74,7 +72,6 @@ public class Main {
         contratoService.parcelar(numeroParcelas, contrato);
 
         System.out.println(contrato);
-
 
         sc.close();
 

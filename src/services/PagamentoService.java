@@ -9,7 +9,7 @@ public interface PagamentoService {
 
     public double taxaPagamento(double valor);
 
-    public double taxaParcela(double valor, int numeroParcela);
+    public double taxaParcela( double valor, int numeroParcela);
 
 
 }
